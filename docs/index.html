@@ -1,0 +1,620 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>VLan HyperBeam — Download for Windows</title>
+    <meta
+      name="description"
+      content="Download VLan HyperBeam for Windows 10/11 (64-bit). Transfer files and folders over the same Wi-Fi/LAN at maximum multi-lane speed with zero cloud and bit-exact CRC32C verification."
+    />
+    <style>
+      :root {
+        --bg: #090b10;
+        --panel: rgba(17, 21, 32, 0.86);
+        --panel-solid: #111520;
+        --border: rgba(148, 163, 184, 0.16);
+        --text: #f1f5f9;
+        --muted: #94a3b8;
+        --cyan: #22d3ee;
+        --emerald: #10b981;
+        --amber: #f59e0b;
+      }
+
+      * {
+        box-sizing: border-box;
+      }
+
+      body {
+        margin: 0;
+        font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Inter, Roboto, sans-serif;
+        background-color: var(--bg);
+        background-image:
+          radial-gradient(ellipse 80% 55% at 15% -10%, rgba(34, 211, 238, 0.12), transparent),
+          radial-gradient(ellipse 65% 45% at 88% 0%, rgba(16, 185, 129, 0.1), transparent);
+        color: var(--text);
+        min-height: 100vh;
+        line-height: 1.5;
+        -webkit-font-smoothing: antialiased;
+      }
+
+      a {
+        color: inherit;
+        text-decoration: none;
+      }
+
+      .wrap {
+        max-width: 980px;
+        margin: 0 auto;
+        padding: 36px 20px 64px;
+      }
+
+      header {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        gap: 16px;
+        flex-wrap: wrap;
+        margin-bottom: 44px;
+      }
+
+      .brand {
+        display: flex;
+        align-items: center;
+        gap: 12px;
+      }
+
+      .logo {
+        width: 42px;
+        height: 42px;
+        border-radius: 12px;
+        background: linear-gradient(135deg, var(--cyan), var(--emerald));
+        color: #061014;
+        display: grid;
+        place-items: center;
+        box-shadow: 0 10px 28px -8px rgba(34, 211, 238, 0.55);
+      }
+
+      .brand-title {
+        font-size: 18px;
+        font-weight: 700;
+        letter-spacing: -0.02em;
+      }
+
+      .brand-sub {
+        font-size: 12px;
+        color: var(--muted);
+        font-family: ui-monospace, SFMono-Regular, Consolas, monospace;
+      }
+
+      .nav-link {
+        display: inline-flex;
+        align-items: center;
+        gap: 8px;
+        padding: 8px 14px;
+        border-radius: 10px;
+        background: var(--panel);
+        border: 1px solid var(--border);
+        font-size: 13px;
+        font-weight: 500;
+        color: #e2e8f0;
+        transition: border-color 0.2s, background 0.2s;
+      }
+
+      .nav-link:hover {
+        border-color: rgba(34, 211, 238, 0.5);
+        background: rgba(30, 41, 59, 0.85);
+      }
+
+      .hero {
+        text-align: center;
+        padding: 16px 0 36px;
+      }
+
+      .badge {
+        display: inline-flex;
+        align-items: center;
+        gap: 8px;
+        padding: 6px 14px;
+        border-radius: 999px;
+        font-size: 12px;
+        font-weight: 600;
+        font-family: ui-monospace, SFMono-Regular, Consolas, monospace;
+        color: #6ee7b7;
+        background: rgba(16, 185, 129, 0.12);
+        border: 1px solid rgba(16, 185, 129, 0.35);
+        margin-bottom: 18px;
+      }
+
+      .dot {
+        width: 8px;
+        height: 8px;
+        border-radius: 50%;
+        background: var(--emerald);
+        box-shadow: 0 0 10px var(--emerald);
+      }
+
+      h1 {
+        margin: 0 auto 14px;
+        max-width: 760px;
+        font-size: clamp(32px, 5vw, 48px);
+        line-height: 1.1;
+        letter-spacing: -0.03em;
+        font-weight: 800;
+      }
+
+      .gradient-text {
+        background: linear-gradient(90deg, #67e8f9, #34d399);
+        -webkit-background-clip: text;
+        background-clip: text;
+        color: transparent;
+      }
+
+      .lead {
+        margin: 0 auto 30px;
+        max-width: 620px;
+        font-size: 16px;
+        color: var(--muted);
+      }
+
+      .cta-row {
+        display: flex;
+        justify-content: center;
+        gap: 14px;
+        flex-wrap: wrap;
+        margin-bottom: 16px;
+      }
+
+      .btn-primary {
+        display: inline-flex;
+        align-items: center;
+        gap: 10px;
+        padding: 15px 26px;
+        border-radius: 14px;
+        background: linear-gradient(90deg, var(--cyan), var(--emerald));
+        color: #041218;
+        font-weight: 700;
+        font-size: 15px;
+        box-shadow: 0 12px 32px -10px rgba(34, 211, 238, 0.6);
+        transition: transform 0.15s, filter 0.15s;
+      }
+
+      .btn-primary:hover {
+        transform: translateY(-1px);
+        filter: brightness(1.06);
+      }
+
+      .btn-secondary {
+        display: inline-flex;
+        align-items: center;
+        gap: 10px;
+        padding: 15px 22px;
+        border-radius: 14px;
+        background: var(--panel);
+        border: 1px solid rgba(148, 163, 184, 0.28);
+        color: var(--text);
+        font-weight: 600;
+        font-size: 15px;
+        transition: transform 0.15s, border-color 0.2s, background 0.2s;
+      }
+
+      .btn-secondary:hover {
+        transform: translateY(-1px);
+        border-color: rgba(34, 211, 238, 0.55);
+        background: rgba(30, 41, 59, 0.85);
+      }
+
+      .btn-meta {
+        font-size: 12px;
+        font-family: ui-monospace, SFMono-Regular, Consolas, monospace;
+        opacity: 0.82;
+      }
+
+      .sys-note {
+        font-size: 12px;
+        color: #64748b;
+        font-family: ui-monospace, SFMono-Regular, Consolas, monospace;
+      }
+
+      .panel {
+        background: var(--panel);
+        backdrop-filter: blur(14px);
+        border: 1px solid var(--border);
+        border-radius: 18px;
+        padding: 22px;
+        margin-top: 20px;
+        box-shadow: 0 16px 40px -20px rgba(0, 0, 0, 0.7);
+      }
+
+      .panel h2 {
+        margin: 0 0 12px;
+        font-size: 15px;
+        font-weight: 700;
+        display: flex;
+        align-items: center;
+        gap: 9px;
+      }
+
+      .cmd-box {
+        display: flex;
+        align-items: center;
+        gap: 10px;
+        background: rgba(4, 7, 13, 0.85);
+        border: 1px solid rgba(148, 163, 184, 0.2);
+        border-radius: 12px;
+        padding: 12px 14px;
+      }
+
+      .cmd-box code {
+        flex: 1;
+        min-width: 0;
+        overflow-x: auto;
+        white-space: nowrap;
+        font-family: ui-monospace, SFMono-Regular, Consolas, monospace;
+        font-size: 12.5px;
+        color: #67e8f9;
+      }
+
+      .copy-btn {
+        flex-shrink: 0;
+        border: 1px solid rgba(34, 211, 238, 0.4);
+        background: rgba(34, 211, 238, 0.14);
+        color: #a5f3fc;
+        font-size: 12px;
+        font-weight: 600;
+        padding: 7px 12px;
+        border-radius: 8px;
+        cursor: pointer;
+        transition: background 0.15s;
+      }
+
+      .copy-btn:hover {
+        background: rgba(34, 211, 238, 0.24);
+      }
+
+      .steps {
+        display: grid;
+        grid-template-columns: repeat(auto-fit, minmax(230px, 1fr));
+        gap: 14px;
+        margin-top: 20px;
+      }
+
+      .step {
+        background: rgba(9, 13, 22, 0.7);
+        border: 1px solid rgba(148, 163, 184, 0.14);
+        border-radius: 14px;
+        padding: 18px;
+      }
+
+      .step-num {
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+        width: 28px;
+        height: 28px;
+        border-radius: 8px;
+        font-family: ui-monospace, SFMono-Regular, Consolas, monospace;
+        font-size: 12px;
+        font-weight: 700;
+        color: #67e8f9;
+        background: rgba(34, 211, 238, 0.12);
+        border: 1px solid rgba(34, 211, 238, 0.3);
+        margin-bottom: 10px;
+      }
+
+      .step h3 {
+        margin: 0 0 6px;
+        font-size: 14.5px;
+      }
+
+      .step p {
+        margin: 0;
+        font-size: 13px;
+        color: var(--muted);
+      }
+
+      .features {
+        display: grid;
+        grid-template-columns: repeat(auto-fit, minmax(210px, 1fr));
+        gap: 12px;
+      }
+
+      .feat {
+        background: rgba(9, 13, 22, 0.65);
+        border: 1px solid rgba(148, 163, 184, 0.12);
+        border-radius: 12px;
+        padding: 14px;
+      }
+
+      .feat strong {
+        display: block;
+        font-size: 13px;
+        margin-bottom: 4px;
+        color: #e2e8f0;
+      }
+
+      .feat span {
+        font-size: 12px;
+        color: var(--muted);
+      }
+
+      .checksum-row {
+        display: flex;
+        align-items: center;
+        gap: 10px;
+        flex-wrap: wrap;
+        background: rgba(4, 7, 13, 0.8);
+        border: 1px solid rgba(148, 163, 184, 0.14);
+        border-radius: 10px;
+        padding: 10px 12px;
+        margin-top: 8px;
+        font-family: ui-monospace, SFMono-Regular, Consolas, monospace;
+        font-size: 12px;
+      }
+
+      .checksum-label {
+        color: #e2e8f0;
+        font-weight: 700;
+        min-width: 170px;
+      }
+
+      .checksum-val {
+        flex: 1;
+        min-width: 180px;
+        color: #6ee7b7;
+        word-break: break-all;
+      }
+
+      .smartscreen {
+        margin-top: 14px;
+        padding: 12px 14px;
+        border-radius: 10px;
+        background: rgba(245, 158, 11, 0.1);
+        border: 1px solid rgba(245, 158, 11, 0.32);
+        color: #fde68a;
+        font-size: 12.5px;
+      }
+
+      footer {
+        margin-top: 34px;
+        text-align: center;
+        font-size: 12px;
+        color: #64748b;
+      }
+
+      footer a {
+        color: #67e8f9;
+      }
+
+      footer a:hover {
+        text-decoration: underline;
+      }
+    </style>
+  </head>
+  <body>
+    <div class="wrap">
+      <header>
+        <div class="brand">
+          <div class="logo" aria-hidden="true">
+            <svg width="22" height="22" viewBox="0 0 24 24" fill="currentColor">
+              <path d="M13 2 3 14h8l-1 8 10-12h-8l1-8Z" />
+            </svg>
+          </div>
+          <div>
+            <div class="brand-title">VLan HyperBeam</div>
+            <div class="brand-sub">v1.0 • Same-Network Turbo Engine</div>
+          </div>
+        </div>
+        <a
+          class="nav-link"
+          href="https://github.com/Shivamborn2shine/VirtualLan"
+          target="_blank"
+          rel="noopener"
+        >
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+            <path
+              d="M12 .5A12 12 0 0 0 8.2 23.9c.6.1.8-.3.8-.6v-2.2c-3.3.7-4-1.4-4-1.4-.5-1.4-1.3-1.8-1.3-1.8-1.1-.7.1-.7.1-.7 1.2.1 1.8 1.2 1.8 1.2 1.1 1.8 2.8 1.3 3.5 1 .1-.8.4-1.3.8-1.6-2.7-.3-5.5-1.3-5.5-5.9 0-1.3.5-2.4 1.2-3.2-.1-.3-.5-1.5.1-3.2 0 0 1-.3 3.3 1.2a11.5 11.5 0 0 1 6 0c2.3-1.5 3.3-1.2 3.3-1.2.6 1.7.2 2.9.1 3.2.8.8 1.2 1.9 1.2 3.2 0 4.6-2.8 5.6-5.5 5.9.4.4.8 1.1.8 2.2v3.3c0 .3.2.7.8.6A12 12 0 0 0 12 .5Z"
+            />
+          </svg>
+          GitHub Repository
+        </a>
+      </header>
+
+      <main>
+        <section class="hero">
+          <div class="badge"><span class="dot"></span> ZERO CLOUD • RAW MULTI-LANE LAN SPEED</div>
+          <h1>
+            Beam files between Windows laptops at
+            <span class="gradient-text">maximum Wi-Fi speed.</span>
+          </h1>
+          <p class="lead">
+            Portable single-file Windows software with an embedded real-time dashboard. Discovers
+            laptops on the same Wi-Fi automatically and transfers large files &amp; folders over
+            2–16 parallel lanes with CRC32C verification.
+          </p>
+
+          <div class="cta-row">
+            <a
+              class="btn-primary"
+              href="https://github.com/Shivamborn2shine/VirtualLan/raw/main/VLan.exe"
+              download="VLan.exe"
+            >
+              <svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4" />
+                <polyline points="7 10 12 15 17 10" />
+                <line x1="12" y1="15" x2="12" y2="3" />
+              </svg>
+              <span>Download VLan.exe</span>
+              <span class="btn-meta">8.16 MB</span>
+            </a>
+
+            <a
+              class="btn-secondary"
+              href="https://github.com/Shivamborn2shine/VirtualLan/raw/main/VLan-Windows-x64.zip"
+              download="VLan-Windows-x64.zip"
+            >
+              <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <path d="M21 8v13H3V8" />
+                <path d="M1 3h22v5H1z" />
+                <path d="M10 12h4" />
+              </svg>
+              <span>Full Kit (.zip)</span>
+              <span class="btn-meta">3.39 MB</span>
+            </a>
+          </div>
+
+          <div class="sys-note">
+            Windows 10 / 11 (64-bit) • Portable — no installation required • Full Kit includes
+            Setup-Firewall.bat &amp; README
+          </div>
+        </section>
+
+        <section class="panel">
+          <h2>
+            <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="#22d3ee" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <polyline points="4 17 10 11 4 5" />
+              <line x1="12" y1="19" x2="20" y2="19" />
+            </svg>
+            One-Line PowerShell Quick Install &amp; Launch
+          </h2>
+          <div class="cmd-box">
+            <code id="ps-cmd">Invoke-WebRequest -Uri "https://github.com/Shivamborn2shine/VirtualLan/raw/main/VLan.exe" -OutFile "$HOME\Downloads\VLan.exe"; Start-Process "$HOME\Downloads\VLan.exe"</code>
+            <button class="copy-btn" type="button" onclick="copyText('ps-cmd', this)">Copy</button>
+          </div>
+        </section>
+
+        <section class="panel">
+          <h2>
+            <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="#10b981" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <circle cx="12" cy="12" r="10" />
+              <polyline points="12 6 12 12 16 14" />
+            </svg>
+            3-Step Quick Start
+          </h2>
+          <div class="steps">
+            <div class="step">
+              <div class="step-num">1</div>
+              <h3>Run on both laptops</h3>
+              <p>
+                Connect both Windows PCs to the same Wi-Fi or hotspot. Extract the kit (optional:
+                double-click <strong>Setup-Firewall.bat</strong> once) and run
+                <strong>VLan.exe</strong>.
+              </p>
+            </div>
+            <div class="step">
+              <div class="step-num">2</div>
+              <h3>Watch Radar connect</h3>
+              <p>
+                Your other laptop appears automatically in <strong>Same-Network Radar</strong> with
+                live RTT, Wi-Fi link strength score (0–100), and a 1-click Speed Test.
+              </p>
+            </div>
+            <div class="step">
+              <div class="step-num">3</div>
+              <h3>Launch Hyper-Transfer</h3>
+              <p>
+                Pick files or entire folders using native Windows dialogs (or drag &amp; drop),
+                choose 4–16 parallel lanes, and beam with pause/resume &amp; CRC32C verification.
+              </p>
+            </div>
+          </div>
+        </section>
+
+        <section class="panel">
+          <h2>
+            <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="#22d3ee" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <polygon points="13 2 3 14 12 14 11 22 21 10 12 10 13 2" />
+            </svg>
+            Why VLan HyperBeam?
+          </h2>
+          <div class="features">
+            <div class="feat">
+              <strong>8–16 Parallel Lanes</strong>
+              <span>Raw unencrypted multi-lane TCP with 4 MB buffers &amp; async pipelining.</span>
+            </div>
+            <div class="feat">
+              <strong>Micro-Pack Folder Turbo</strong>
+              <span>Bundles tiny files into 4 MB streams and unpacks in parallel on disk.</span>
+            </div>
+            <div class="feat">
+              <strong>CRC32C Verified &amp; Resumable</strong>
+              <span>Hardware-accelerated integrity checks with chunk-bitmask Pause/Resume.</span>
+            </div>
+            <div class="feat">
+              <strong>Guest QR Web Mode</strong>
+              <span>Share a local URL/QR code so any device can grab files or VLan.exe.</span>
+            </div>
+          </div>
+        </section>
+
+        <section class="panel">
+          <h2>
+            <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="#10b981" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z" />
+              <polyline points="9 12 11 14 15 10" />
+            </svg>
+            SHA-256 Checksums
+          </h2>
+          <div class="checksum-row">
+            <span class="checksum-label">VLan.exe (8.16 MB)</span>
+            <span class="checksum-val" id="sha-exe">12A272539F32B9FE28F3FAF5DD3A7B8D7B4B3D18D50B5511F0C4D848644276FF</span>
+            <button class="copy-btn" type="button" onclick="copyText('sha-exe', this)">Copy</button>
+          </div>
+          <div class="checksum-row">
+            <span class="checksum-label">VLan-Windows-x64.zip</span>
+            <span class="checksum-val" id="sha-zip">0DA578F962E94A80D91AAE01C5C1E28EDFC5790CEF504F15BC74ADA94EFFEE89</span>
+            <button class="copy-btn" type="button" onclick="copyText('sha-zip', this)">Copy</button>
+          </div>
+
+          <div class="smartscreen">
+            <strong>Windows SmartScreen Note:</strong> Because this is a self-built portable
+            executable without a paid code-signing certificate, Windows Defender SmartScreen may
+            show a prompt on first launch. Verify the SHA-256 above, then click
+            <strong>More info → Run anyway</strong>.
+          </div>
+        </section>
+      </main>
+
+      <footer>
+        Open-source on
+        <a href="https://github.com/Shivamborn2shine/VirtualLan" target="_blank" rel="noopener"
+          >GitHub (Shivamborn2shine/VirtualLan)</a
+        >
+        • Built with Go &amp; React
+      </footer>
+    </div>
+
+    <script>
+      function copyText(id, btn) {
+        var el = document.getElementById(id);
+        if (!el) return;
+        var text = el.textContent.trim();
+        var orig = btn.textContent;
+        function done() {
+          btn.textContent = "Copied!";
+          setTimeout(function () {
+            btn.textContent = orig;
+          }, 1600);
+        }
+        if (navigator.clipboard && navigator.clipboard.writeText) {
+          navigator.clipboard.writeText(text).then(done).catch(fallback);
+        } else {
+          fallback();
+        }
+        function fallback() {
+          var ta = document.createElement("textarea");
+          ta.value = text;
+          ta.style.position = "fixed";
+          ta.style.opacity = "0";
+          document.body.appendChild(ta);
+          ta.select();
+          try {
+            document.execCommand("copy");
+            done();
+          } catch (e) {}
+          document.body.removeChild(ta);
+        }
+      }
+    </script>
+  </body>
+</html>

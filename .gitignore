@@ -1,0 +1,15 @@
+# Local agent/editor state
+.knox/
+
+# Node dependencies (ui/dist/ stays tracked for zero-install Go builds)
+ui/node_modules/
+
+# Temporary transfer/test artifacts
+*.tmp
+*.vlanpart
+.vlan-resume/
+tmp-*/
+
+# OS metadata
+.DS_Store
+Thumbs.db
