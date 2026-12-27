@@ -7,7 +7,7 @@ A blazing-fast, single-executable **Windows hybrid native engine + embedded Web 
 ## Download for Windows (64-bit)
 
 - **Download Webpage:** [https://shivamborn2shine.github.io/VirtualLan/](https://shivamborn2shine.github.io/VirtualLan/)
-- **Standalone Executable:** [Download `VLan.exe` (8.16 MB)](https://github.com/Shivamborn2shine/VirtualLan/raw/main/VLan.exe)
+- **Standalone Executable:** [Download `VLan.exe` (8.17 MB)](https://github.com/Shivamborn2shine/VirtualLan/raw/main/VLan.exe)
 - **Full Windows Kit (ZIP):** [Download `VLan-Windows-x64.zip` (3.39 MB)](https://github.com/Shivamborn2shine/VirtualLan/raw/main/VLan-Windows-x64.zip) *(includes `VLan.exe`, `Setup-Firewall.bat`, `scripts/setup-firewall.ps1`, and `README.md`)*
 
 > **GitHub Pages setup (one-time):** On GitHub open **Settings → Pages → Build and deployment**, set **Source** to *Deploy from a branch*, select **`main`** and folder **`/docs`**, then save. Your download page goes live at `https://shivamborn2shine.github.io/VirtualLan/`.

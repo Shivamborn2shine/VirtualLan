@@ -131,7 +131,7 @@ func (c *Collector) BroadcastAddrs() []string {
 // NonVirtualIPs returns all active non-virtual IPv4 addresses.
 func (c *Collector) NonVirtualIPs() []string {
 	snap := c.Get()
-	var out []string
+	out := make([]string, 0, len(snap.Interfaces))
 	for _, iface := range snap.Interfaces {
 		if iface.LinkType == "virtual" {
 			continue
@@ -216,10 +216,10 @@ func (c *Collector) refresh() {
 func enumerateInterfaces(wifi *WifiInfo) []InterfaceInfo {
 	netIfs, err := net.Interfaces()
 	if err != nil {
-		return nil
+		return []InterfaceInfo{}
 	}
 
-	var result []InterfaceInfo
+	result := make([]InterfaceInfo, 0)
 	for _, nif := range netIfs {
 		if nif.Flags&net.FlagUp == 0 || nif.Flags&net.FlagLoopback != 0 {
 			continue

@@ -3,9 +3,12 @@ import ReactDOM from 'react-dom/client';
 import './index.css';
 import App from './App';
 import GuestModePage from './components/GuestModePage';
+import { ErrorBoundary } from './components/ErrorBoundary';
 
 const isGuest = window.location.pathname.startsWith('/guest');
 
 ReactDOM.createRoot(document.getElementById('root')!).render(
-  <React.StrictMode>{isGuest ? <GuestModePage /> : <App />}</React.StrictMode>,
+  <React.StrictMode>
+    <ErrorBoundary>{isGuest ? <GuestModePage /> : <App />}</ErrorBoundary>
+  </React.StrictMode>,
 );

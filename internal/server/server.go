@@ -9,6 +9,7 @@ import (
 	"io"
 	"io/fs"
 	"log"
+	"mime"
 	"net"
 	"net/http"
 	"os"
@@ -65,6 +66,15 @@ type Server struct {
 	stageDir   string
 }
 
+func init() {
+	// Ensure proper MIME types even when Windows registry maps .js to text/plain.
+	_ = mime.AddExtensionType(".js", "application/javascript; charset=utf-8")
+	_ = mime.AddExtensionType(".mjs", "application/javascript; charset=utf-8")
+	_ = mime.AddExtensionType(".css", "text/css; charset=utf-8")
+	_ = mime.AddExtensionType(".svg", "image/svg+xml")
+	_ = mime.AddExtensionType(".json", "application/json; charset=utf-8")
+}
+
 // New creates a new hybrid HTTP/WebSocket Server.
 func New(cfg *config.Store, ni *netinfo.Collector, disc *discovery.Service, eng *transfer.Engine, hub *Hub, httpPort int, uiFS fs.FS) *Server {
 	stageDir := filepath.Join(os.TempDir(), "VLanStage")
@@ -77,6 +87,7 @@ func New(cfg *config.Store, ni *netinfo.Collector, disc *discovery.Service, eng 
 		hub:        hub,
 		httpPort:   httpPort,
 		uiFS:       uiFS,
+		clipboard:  make([]ClipboardItem, 0),
 		guestFiles: make(map[string]GuestFile),
 		stageDir:   stageDir,
 		upgrader: websocket.Upgrader{
@@ -212,12 +223,13 @@ func (s *Server) handleWS(w http.ResponseWriter, r *http.Request) {
 	if err != nil {
 		return
 	}
-	s.hub.Add(conn)
-	// Push initial state immediately upon connect.
+	// Enqueue the initial state snapshot via Hub.Add so all writes to conn are serialized.
+	var initMsgs [][]byte
 	initJSON := s.buildStateSnapshot()
 	if b, err := json.Marshal(Event{Type: "state_snapshot", Payload: initJSON}); err == nil {
-		_ = conn.WriteMessage(websocket.TextMessage, b)
+		initMsgs = append(initMsgs, b)
 	}
+	s.hub.Add(conn, initMsgs...)
 }
 
 func (s *Server) buildStateSnapshot() map[string]any {
@@ -226,7 +238,8 @@ func (s *Server) buildStateSnapshot() map[string]any {
 	guestURL := fmt.Sprintf("http://%s:%d/guest", ni.PrimaryIP, s.httpPort)
 	s.mu.RLock()
 	fw := s.firewallOK
-	clips := append([]ClipboardItem(nil), s.clipboard...)
+	clips := make([]ClipboardItem, len(s.clipboard))
+	copy(clips, s.clipboard)
 	gfiles := make([]GuestFile, 0, len(s.guestFiles))
 	for _, gf := range s.guestFiles {
 		gfiles = append(gfiles, gf)

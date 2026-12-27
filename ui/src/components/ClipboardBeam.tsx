@@ -19,6 +19,7 @@ export const ClipboardBeam: React.FC<ClipboardBeamProps> = ({
   const [text, setText] = useState('');
   const [sending, setSending] = useState(false);
   const [copiedId, setCopiedId] = useState<string | null>(null);
+  const safeItems = Array.isArray(items) ? items : [];
 
   const onlinePeer = peers.find((p) => p.deviceId === selectedPeerId && p.online);
 
@@ -69,9 +70,9 @@ export const ClipboardBeam: React.FC<ClipboardBeamProps> = ({
         </button>
       </form>
 
-      {items.length > 0 && (
+      {safeItems.length > 0 && (
         <div className="max-h-36 overflow-y-auto flex flex-col gap-1.5 pr-1">
-          {items.map((item) => (
+          {safeItems.map((item) => (
             <div
               key={item.id}
               className="flex items-center justify-between gap-2 rounded-lg bg-slate-950/60 border border-slate-800/80 px-3 py-2"

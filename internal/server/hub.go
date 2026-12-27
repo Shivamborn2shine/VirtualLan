@@ -28,9 +28,18 @@ func NewHub() *Hub {
 	}
 }
 
-// Add registers a new WebSocket client and starts its write pump.
-func (h *Hub) Add(conn *websocket.Conn) {
-	ch := make(chan []byte, 64)
+// Add registers a new WebSocket client, queues any initial messages, and starts its write pump.
+func (h *Hub) Add(conn *websocket.Conn, initialMsgs ...[]byte) {
+	bufSize := 64
+	if len(initialMsgs) > bufSize {
+		bufSize = len(initialMsgs) + 16
+	}
+	ch := make(chan []byte, bufSize)
+	for _, msg := range initialMsgs {
+		if len(msg) > 0 {
+			ch <- msg
+		}
+	}
 	h.mu.Lock()
 	h.clients[conn] = ch
 	h.mu.Unlock()

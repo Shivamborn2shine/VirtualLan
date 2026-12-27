@@ -29,6 +29,20 @@ interface Toast {
   message: string;
 }
 
+function normalizeSnapshot(raw: StateSnapshot): StateSnapshot {
+  return {
+    ...raw,
+    netInfo: {
+      ...raw.netInfo,
+      interfaces: Array.isArray(raw.netInfo?.interfaces) ? raw.netInfo.interfaces : [],
+    },
+    peers: Array.isArray(raw.peers) ? raw.peers : [],
+    transfers: Array.isArray(raw.transfers) ? raw.transfers : [],
+    clipboard: Array.isArray(raw.clipboard) ? raw.clipboard : [],
+    guestFiles: Array.isArray(raw.guestFiles) ? raw.guestFiles : [],
+  };
+}
+
 export const App: React.FC = () => {
   const [state, setState] = useState<StateSnapshot | null>(null);
   const [selectedPeerId, setSelectedPeerId] = useState('');
@@ -56,7 +70,7 @@ export const App: React.FC = () => {
     try {
       const res = await fetch('/api/local/state');
       if (!res.ok) return;
-      const snap: StateSnapshot = await res.json();
+      const snap = normalizeSnapshot((await res.json()) as StateSnapshot);
       setState(snap);
       setLanes((prev) => (prev ? prev : snap.config.defaultLanes));
       const waiting = snap.transfers.find(
@@ -84,7 +98,7 @@ export const App: React.FC = () => {
           const msg = JSON.parse(ev.data);
           switch (msg.type) {
             case 'state_snapshot': {
-              const snap = msg.payload as StateSnapshot;
+              const snap = normalizeSnapshot(msg.payload as StateSnapshot);
               setState(snap);
               setLanes(snap.config.defaultLanes);
               const waiting = snap.transfers.find(
@@ -100,11 +114,15 @@ export const App: React.FC = () => {
               break;
             case 'peers_update':
               setState((prev) =>
-                prev ? { ...prev, peers: msg.payload as PeerInfo[] } : prev,
+                prev
+                  ? { ...prev, peers: Array.isArray(msg.payload) ? (msg.payload as PeerInfo[]) : [] }
+                  : prev,
               );
               break;
             case 'transfers_update': {
-              const list = msg.payload as TransferSnapshot[];
+              const list = Array.isArray(msg.payload)
+                ? (msg.payload as TransferSnapshot[])
+                : [];
               setState((prev) => (prev ? { ...prev, transfers: list } : prev));
               setPendingOffer((cur) => {
                 if (!cur) {
@@ -124,7 +142,13 @@ export const App: React.FC = () => {
               const item = msg.payload as ClipboardItem;
               setState((prev) =>
                 prev
-                  ? { ...prev, clipboard: [item, ...prev.clipboard].slice(0, 40) }
+                  ? {
+                      ...prev,
+                      clipboard: [item, ...(Array.isArray(prev.clipboard) ? prev.clipboard : [])].slice(
+                        0,
+                        40,
+                      ),
+                    }
                   : prev,
               );
               if (item.direction !== 'send') {
@@ -134,7 +158,12 @@ export const App: React.FC = () => {
             }
             case 'guest_files_update':
               setState((prev) =>
-                prev ? { ...prev, guestFiles: msg.payload as GuestFile[] } : prev,
+                prev
+                  ? {
+                      ...prev,
+                      guestFiles: Array.isArray(msg.payload) ? (msg.payload as GuestFile[]) : [],
+                    }
+                  : prev,
               );
               break;
             case 'toast':
